@@ -35,8 +35,8 @@
         <tomcat.version>10.1.59</tomcat.version>
         <postgresql.version>42.7.12</postgresql.version>
         <log4j2.version>2.25.5</log4j2.version>
-        <bouncycastle.version>1.84</bouncycastle.version>
-        <async-http-client.version>2.16.0</async-http-client.version>
+        <bouncycastle.version>1.85</bouncycastle.version>
+        <async-http-client.version>3.0.14</async-http-client.version>
         <flyway.version>11.20.3</flyway.version>
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
         <org.projectlombok.version>1.18.38</org.projectlombok.version>
@@ -147,7 +147,7 @@
         <dependency>
             <groupId>org.jsoup</groupId>
             <artifactId>jsoup</artifactId>
-            <version>1.23.1</version>
+            <version>1.23.2</version>
         </dependency>
         <dependency>
             <groupId>nl.martijndwars</groupId>
@@ -298,7 +298,7 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>33.4.8-jre</version>
+            <version>33.7.2-jre</version>
         </dependency>
         <!-- Feign OkHttp client to allow configuring SSL per-client -->
         <dependency>
