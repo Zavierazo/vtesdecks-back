@@ -1,7 +1,6 @@
 package com.vtesdecks.jpa.repositories;
 
 import com.vtesdecks.jpa.entity.UserNotificationEntity;
-import com.vtesdecks.enums.UserNotificationType;
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -29,6 +28,18 @@ public interface UserNotificationRepository extends JpaRepository<UserNotificati
     @Transactional
     void deleteByReferenceId(String referenceId);
 
-    List<UserNotificationEntity> findByTypeAndLinkContainingAndCreationDateBefore(
-            UserNotificationType type, String link, LocalDateTime threshold);
+    @Query(value = """
+            SELECT n.*
+            FROM user_notification n
+            WHERE n.type = 'LINK'
+              AND n.link LIKE '%patreon%'
+              AND n.creation_date < :threshold
+              AND NOT EXISTS (
+                  SELECT 1
+                  FROM user_role ur
+                  JOIN role r ON r.id = ur.role_id
+                  WHERE ur.user_id = n.`user` AND r.name = 'supporter'
+              )
+            """, nativeQuery = true)
+    List<UserNotificationEntity> findPatreonRemindersForNonSupporters(LocalDateTime threshold);
 }

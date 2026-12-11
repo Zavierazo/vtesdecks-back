@@ -1,7 +1,6 @@
 package com.vtesdecks.scheduler;
 
 import com.vtesdecks.jpa.repositories.UserNotificationRepository;
-import com.vtesdecks.enums.UserNotificationType;
 import com.vtesdecks.jpa.entity.UserNotificationEntity;
 import com.vtesdecks.service.push.WebPushDeliveryService;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +28,7 @@ public class PatreonReminderScheduler {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime threshold = now.minusMonths(REMINDER_MONTHS);
         List<UserNotificationEntity> reminders = userNotificationRepository
-                .findByTypeAndLinkContainingAndCreationDateBefore(UserNotificationType.LINK, "patreon", threshold);
+                .findPatreonRemindersForNonSupporters(threshold);
         reminders.forEach(reminder -> {
             reminder.setCreationDate(now);
             reminder.setRead(false);
